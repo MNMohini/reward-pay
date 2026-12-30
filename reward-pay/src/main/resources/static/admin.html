@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reward admin</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<p class="test" id="test" hidden>Test mode: approving a claim does not send real money.</p>
+
+<form id="login" class="login" novalidate hidden>
+  <h1>Reward admin</h1>
+  <div><label for="user">Username</label><input id="user" autocomplete="username"></div>
+  <div><label for="pass">Password</label><input id="pass" type="password" autocomplete="current-password"></div>
+  <p class="error" id="loginError" role="alert" hidden></p>
+  <button class="primary">Sign in</button>
+</form>
+
+<div id="app" hidden>
+  <header class="top">
+    <strong id="brand"></strong>
+    <nav><button id="tabClaims" aria-current="page">Claims</button><button id="tabCampaigns">Campaigns</button></nav>
+    <button class="link" id="logout">Sign out</button>
+  </header>
+  <main>
+    <p class="msg" id="msg" role="status" hidden></p>
+    <section id="claims">
+      <div class="filters" id="filters" role="group" aria-label="Filter by status"></div>
+      <div class="bar">
+        <input id="q" type="search" placeholder="Search reference, mobile or name" aria-label="Search claims">
+        <a id="export" class="btn">Download CSV</a>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Claim</th><th>Name and mobile</th><th>UPI ID</th><th class="num">Amount</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="rows"></tbody></table></div>
+      <p class="empty" id="noClaims" hidden>No claims here yet.</p>
+      <p class="pager"><button id="prev">Previous</button><span id="pageInfo"></span><button id="next">Next</button></p>
+    </section>
+    <section id="campaigns" hidden>
+      <form id="newCampaign" class="inline" novalidate>
+        <div class="wide"><label for="cName">New campaign</label><input id="cName" maxlength="120" placeholder="Campaign name"></div>
+        <div><label for="cFrom">Starts</label><input id="cFrom" type="date"></div>
+        <div><label for="cTo">Ends</label><input id="cTo" type="date"></div>
+        <div><label for="cMax">Claims per mobile</label><input id="cMax" type="number" min="1" max="1000" value="1"></div>
+        <button class="primary">Create campaign</button>
+      </form>
+      <div class="scroll"><table>
+        <thead><tr><th>Campaign</th><th>Dates</th><th class="num">Codes used</th><th class="num">Total value</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="campRows"></tbody></table></div>
+      <p class="empty" id="noCampaigns" hidden>No campaigns yet. Create one, then add codes to it.</p>
+    </section>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"><form method="dialog" id="dlgForm" novalidate>
+  <h2 id="dlgTitle"></h2><p id="dlgText"></p><div id="dlgFields"></div>
+  <p class="error" id="dlgError" role="alert" hidden></p>
+  <p class="actions"><button type="button" id="dlgCancel">Cancel</button><button class="primary" id="dlgOk"></button></p>
+</form></dialog>
+<script src="admin.js"></script>
+</body>
+</html>

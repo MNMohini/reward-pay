@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claim your reward</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="claim.css">
+</head>
+<body>
+<p class="test" id="test" hidden>Test mode: no real money is sent.</p>
+<main>
+  <p class="brand" id="brand"></p>
+  <article class="ticket">
+    <header class="stub">
+      <p id="stubLabel">Your reward</p>
+      <p class="amount" id="amount" aria-live="polite">₹ ? ? ?</p>
+      <p id="stubNote">Enter your code to see the amount</p>
+    </header>
+    <section class="body">
+      <p class="error" id="error" role="alert" hidden></p>
+
+      <form id="startForm" novalidate>
+        <h1>Claim with your code</h1>
+        <div><label for="code">Reward code</label>
+          <input id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX"></div>
+        <div><label for="mobile">Mobile number</label>
+          <input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="10-digit number"></div>
+        <button class="primary">Send OTP</button>
+      </form>
+
+      <form id="otpForm" novalidate hidden>
+        <h1>Enter the OTP</h1>
+        <p>We sent a 6-digit OTP to <strong id="otpTo"></strong>.</p>
+        <div><label for="otp">OTP</label>
+          <input id="otp" class="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+        <button class="primary">Verify OTP</button>
+        <p class="row"><button type="button" class="link" id="resend">Resend OTP</button>
+          <button type="button" class="link" id="back">Change number</button></p>
+      </form>
+
+      <form id="upiForm" novalidate hidden>
+        <h1>Where should we send it?</h1>
+        <div><label for="name">Name in your bank account</label><input id="name" autocomplete="name" maxlength="80"></div>
+        <div><label for="upi">UPI ID</label>
+          <input id="upi" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="name@bank" aria-describedby="upiHint">
+          <p class="hint" id="upiHint">Check it carefully. The reward goes to this UPI ID.</p></div>
+        <button class="primary">Submit claim</button>
+      </form>
+
+      <div id="result" tabindex="-1" hidden>
+        <h1 id="resTitle"></h1>
+        <p id="resText"></p>
+        <dl id="resList"></dl>
+        <button type="button" class="link" id="again">Claim another code</button>
+      </div>
+
+      <form id="statusForm" novalidate hidden>
+        <h1>Check claim status</h1>
+        <div><label for="ref">Claim reference</label>
+          <input id="ref" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="16" placeholder="RW…"></div>
+        <div><label for="refMobile">Mobile number</label>
+          <input id="refMobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16"></div>
+        <button class="primary">Check status</button>
+      </form>
+    </section>
+  </article>
+  <p class="foot"><button class="link" id="toggle">Check claim status</button><span id="support"></span></p>
+</main>
+<script src="claim.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: reward-pay
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/rewardpay?useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USER:rewardpay}
+    password: ${DB_PASSWORD:rewardpay_local}
+  sql:
+    init:
+      mode: always        # schema.sql har start par chalta hai (CREATE TABLE IF NOT EXISTS)
+
+reward:
+  brand: ${REWARD_BRAND:Reward Pay}
+  support: ${REWARD_SUPPORT:}          # helpline number/email, page ke neeche dikhega
+  secret: ${REWARD_SECRET:}            # OTP hashing key; khaali ho to har start par random
+  cookie-secure: ${COOKIE_SECURE:true} # production mein hamesha true (HTTPS)
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    password: ${ADMIN_PASSWORD:}       # khaali ho to pehli baar random banega aur log mein dikhega
+  payout:
+    gateway: ${PAYOUT_GATEWAY:mock}    # mock | razorpayx
+  razorpayx:
+    base-url: ${RAZORPAYX_BASE_URL:https://api.razorpay.com}
+    key-id: ${RAZORPAYX_KEY_ID:}
+    key-secret: ${RAZORPAYX_KEY_SECRET:}
+    account-number: ${RAZORPAYX_ACCOUNT_NUMBER:}
