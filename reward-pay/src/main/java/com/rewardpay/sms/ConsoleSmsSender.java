@@ -6,6 +6,7 @@ import java.util.logging.Logger;
 public class ConsoleSmsSender implements SmsSender {
     private static final Logger LOG = Logger.getLogger(ConsoleSmsSender.class.getName());
 
+
     @Override
     public void sendOtp(String mobile, String otp) {
         LOG.info("[DEV SMS] to=" + mobile + " OTP=" + otp);
